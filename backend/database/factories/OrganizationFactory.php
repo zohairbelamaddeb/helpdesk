@@ -1,0 +1,21 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Enums\OrganizationStatus;
+use App\Models\Organization;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class OrganizationFactory extends Factory
+{
+    protected $model = Organization::class;
+
+    public function definition(): array
+    {
+        return [
+            'name' => $this->faker->company(),
+            'slug' => $this->faker->unique()->slug(),
+            'status' => OrganizationStatus::ACTIVE,
+        ];
+    }
+}
