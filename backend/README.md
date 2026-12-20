@@ -1,8 +1,8 @@
-# Backend HelpDesk
+# HelpDesk Backend
 
-API REST de HelpDesk, développée avec Laravel 12, PHP 8.3+ et MySQL 8+. Les routes versionnées sont définies sous `/api/v1`; l'authentification utilise Laravel Sanctum.
+The Laravel 12 REST API for HelpDesk. Requires PHP 8.3+, Composer 2, and MySQL 8+. Versioned API routes are under `/api/v1`; authentication uses Laravel Sanctum.
 
-## Installation locale
+## Install locally
 
 ```bash
 composer install
@@ -10,64 +10,64 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Configurez la connexion MySQL (`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) dans `.env`, créez la base, puis lancez :
+Create a MySQL database, configure `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in `.env`, then run:
 
 ```bash
 php artisan migrate
 php artisan serve
 ```
 
-L'API est disponible sur `http://127.0.0.1:8000`. Le frontend local tourne généralement sur `http://localhost:5173`; assurez-vous que son origine figure dans `CORS_ALLOWED_ORIGINS`.
+The API is available at `http://127.0.0.1:8000`. The frontend usually runs at `http://localhost:5173`; add its origin to `CORS_ALLOWED_ORIGINS`.
 
-## Processus en arrière-plan
+## Background workers
 
-Pour traiter les notifications et tâches en file d'attente, lancez dans un terminal séparé :
+Run a queue worker to process queued jobs and notifications:
 
 ```bash
 php artisan queue:work
 ```
 
-Le suivi périodique des échéances SLA requiert aussi le scheduler :
+SLA deadline checks also require the scheduler:
 
 ```bash
 php artisan schedule:work
 ```
 
-## IA avec OpenRouter (facultatif)
+## Optional AI with OpenRouter
 
-Le fichier `.env.example` contient déjà les paramètres OpenRouter. Dans `backend/.env`, ajoutez votre clé :
+OpenRouter settings are included in `.env.example`. Add your private key to `AI_API_KEY` in `.env`:
 
 ```env
 AI_PROVIDER=openai_compatible
-AI_API_KEY=collez_votre_cle_openrouter_ici
+AI_API_KEY=your_openrouter_key_here
 AI_BASE_URL=https://openrouter.ai/api/v1
 AI_CHAT_MODEL=openai/gpt-4o-mini
 AI_EMBEDDING_MODEL=openai/text-embedding-3-small
 AI_EMBEDDING_DIMENSIONS=1536
 ```
 
-Adaptez les identifiants des modèles aux modèles disponibles dans votre compte. Le modèle de chat sert aux outils de réponse et d'analyse; le modèle d'embeddings sert à la recherche sémantique et aux résolutions similaires. Après modification, videz le cache de configuration :
+Use model IDs available to your account. The chat model powers complaint assistance; the embedding model powers semantic search and similar-resolution matching. After changing `.env`, clear cached configuration:
 
 ```bash
 php artisan config:clear
 ```
 
-Sans `AI_API_KEY`, les fonctions IA ne sont pas disponibles, mais le reste de l'API continue de fonctionner. Gardez cette clé uniquement dans `.env` et ne la publiez pas dans GitHub.
+Without `AI_API_KEY`, AI endpoints are unavailable while the rest of the API continues to work. Keep the key in `.env` and never commit it.
 
-## Données de démonstration et tests
+## Demo data and tests
 
-Le seeder de démonstration est réservé au développement local et aux tests :
+The demo seeder is restricted to local and testing environments:
 
 ```bash
 php artisan db:seed --class=DemoWorkspaceSeeder
 ```
 
-Les comptes sont documentés dans [`DEMO_ACCOUNTS.md`](DEMO_ACCOUNTS.md). Pour exécuter les tests :
+See [`DEMO_ACCOUNTS.md`](DEMO_ACCOUNTS.md) for local credentials. Run backend tests with:
 
 ```bash
 php artisan test
 ```
 
-## Référence API
+## API reference
 
-[`API_DOCUMENTATION.md`](API_DOCUMENTATION.md) décrit les routes, les rôles requis et les formats de requête/réponse.
+[`API_DOCUMENTATION.md`](API_DOCUMENTATION.md) documents endpoints, roles, and request/response formats.

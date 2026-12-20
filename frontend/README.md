@@ -1,8 +1,8 @@
-# Frontend HelpDesk
+# HelpDesk Frontend
 
-Interface React/Vite en JavaScript/JSX pour HelpDesk. Elle communique avec l'API Laravel via `/api/v1`.
+The React and Vite application for HelpDesk. It uses JavaScript/JSX and communicates with the Laravel API under `/api/v1`.
 
-## Démarrage
+## Run locally
 
 ```bash
 npm install
@@ -10,15 +10,15 @@ cp .env.example .env
 npm run dev
 ```
 
-Configurez `VITE_API_BASE_URL` dans `.env` si l'API n'est pas disponible à `http://127.0.0.1:8000/api/v1`. Vite démarre par défaut sur `http://localhost:5173`.
+Set `VITE_API_BASE_URL` in `.env` if the API is not available at `http://127.0.0.1:8000/api/v1`. Vite defaults to `http://localhost:5173`.
 
 ## Scripts
 
 ```bash
-npm run dev      # serveur local
-npm run build    # build de production dans dist/
-npm run preview  # prévisualisation du build
-npm run lint     # analyse statique Oxlint
+npm run dev      # start the local development server
+npm run build    # create a production build in dist/
+npm run preview  # preview the production build
+npm run lint     # run Oxlint
 ```
 
-Consultez le [README principal](../README.md) pour les fonctionnalités, les rôles et le démarrage complet frontend/backend. Le contrat API se trouve dans [`backend/API_DOCUMENTATION.md`](../backend/API_DOCUMENTATION.md).
+See the [main README](../README.md) for roles, features, and full-stack setup. The API contract is documented in [`backend/API_DOCUMENTATION.md`](../backend/API_DOCUMENTATION.md).
